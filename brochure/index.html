@@ -40,8 +40,11 @@ footer{text-align:center;font-size:12px;opacity:.7;padding-bottom:18px}
 {
 const W=1100,H=Math.round(1100*11/8.5);
 const book=document.getElementById('book'),num=document.getElementById('num');
-const portrait=innerWidth<900;
-const maxW=Math.min(innerWidth-20,portrait?560:1100), w=portrait?maxW:Math.floor(maxW/2), h=Math.round(w*11/8.5);
+const availH=innerHeight-190, portrait=innerWidth<innerHeight*1.15||innerWidth<700;
+let w=portrait?Math.min(innerWidth-20,560):Math.floor(Math.min((innerWidth-40)/2,availH*8.5/11));
+if(portrait&&innerWidth>=700)w=Math.min(w,Math.floor(availH*8.5/11));
+const h=Math.round(w*11/8.5);
+book.style.width=(portrait?w:2*w)+'px';book.style.height=h+'px';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pf=new St.PageFlip(book,{width:w,height:h,size:'fixed',showCover:true,usePortrait:true,maxShadowOpacity:.5,mobileScrollSupport:true,flippingTime:reduce?1:900});
 pf.loadFromHTML(document.querySelectorAll('.page'));
